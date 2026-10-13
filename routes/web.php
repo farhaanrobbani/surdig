@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\MarriageServiceController;
 use App\Http\Controllers\Admin\NavbarController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ReligiousServiceController;
+use App\Http\Controllers\Admin\SkpController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\SubmissionAdminController;
 use App\Http\Controllers\Admin\UserController;
@@ -138,6 +139,7 @@ Route::middleware(['auth', 'verified', 'active', 'role:operator,superadmin'])->g
     Route::put('/lapkin/tema-pekerjaan/{kuaActivityTheme}', [KuaActivityThemeController::class, 'update'])->name('kua-themes.update');
     Route::delete('/lapkin/tema-pekerjaan/{kuaActivityTheme}', [KuaActivityThemeController::class, 'destroy'])->name('kua-themes.destroy');
     Route::post('/lapkin/tema-pekerjaan/{kuaActivityTheme}/move', [KuaActivityThemeController::class, 'move'])->name('kua-themes.move');
+    Route::get('/lapkin/skp', [SkpController::class, 'index'])->name('skp.index');
 });
 
 Route::middleware(['auth', 'verified', 'active', 'role:superadmin'])->group(function () {

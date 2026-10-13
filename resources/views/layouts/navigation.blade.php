@@ -78,7 +78,7 @@
         </div>
 
         <!-- Group: Laporan Kinerja -->
-        @php($lapkinGroupActive = request()->routeIs('kegiatan.*') || request()->routeIs('kua-daily.*'))
+        @php($lapkinGroupActive = request()->routeIs('kegiatan.*') || request()->routeIs('kua-daily.*') || request()->routeIs('skp.*'))
         <div x-data="{ open: {{ $lapkinGroupActive ? 'true' : 'false' }} }" class="nav-group">
             <button type="button" @click="open = ! open"
                     :class="open || {{ $lapkinGroupActive ? 'true' : 'false' }} ? 'bg-teal-800/70 text-white' : 'text-teal-100 hover:bg-teal-800/40 hover:text-white'"
@@ -98,6 +98,9 @@
                     @if (Auth::user()->canManageContent())
                         <x-nav-link :href="route('kua-daily.index')" :active="request()->routeIs('kua-daily.*')">
                             <span class="nav-text">{{ __('Master Data Harian') }}</span>
+                        </x-nav-link>
+                        <x-nav-link :href="route('skp.index')" :active="request()->routeIs('skp.*')">
+                            <span class="nav-text">{{ __('SKP') }}</span>
                         </x-nav-link>
                     @endif
                     <x-nav-link :href="route('kegiatan.index')" :active="request()->routeIs('kegiatan.index', 'kegiatan.edit')">
