@@ -121,7 +121,9 @@
             <td class="kiri">
                 <div>Mengetahui,</div>
                 <div style="font-weight: bold;">{{ $kepalaJabatan }}</div>
-                @if (($kop_anchor ?? '1') !== '0')
+                @if (! empty($kepalaTtdPath ?? null))
+                    <div style="height: 78px;"><img src="{{ $kepalaTtdPath }}" style="max-height: 68px; max-width: 150px;"></div>
+                @elseif (($kop_anchor ?? '1') !== '0')
                     <div style="height: 16px;"></div>
                     <div class="anchor">^</div>
                     <div style="height: 21px;"></div>

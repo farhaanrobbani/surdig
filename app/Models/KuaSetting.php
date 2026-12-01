@@ -54,6 +54,35 @@ class KuaSetting extends Model
         return self::storedImageUrl('bg_path');
     }
 
+    public static function kepalaTtdUrl(): ?string
+    {
+        return self::storedImageUrl('kepala_ttd_path');
+    }
+
+    public static function kepalaTtdAbsolutePath(): ?string
+    {
+        try {
+            $path = static::get('kepala_ttd_path');
+
+            if (blank($path) || ! Storage::disk('public')->exists($path)) {
+                return null;
+            }
+
+            return Storage::disk('public')->path($path);
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    public static function kepalaTtdPathFor(User $user): ?string
+    {
+        if ($user->isKepala() || static::get('kepala_ttd_mode', 'anchor') !== 'image') {
+            return null;
+        }
+
+        return static::kepalaTtdAbsolutePath();
+    }
+
     private static function storedImageUrl(string $key): ?string
     {
         try {

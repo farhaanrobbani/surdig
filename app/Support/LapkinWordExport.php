@@ -86,7 +86,7 @@ class LapkinWordExport
         $ttd->addRow();
         $kiri = $ttd->addCell(4819, ['valign' => 'top']);
         $kiri->addText('Pejabat Penilai,', [], ['alignment' => Jc::LEFT]);
-        self::addSignatureSpace($kiri);
+        self::addSignatureSpace($kiri, $data['kepalaTtdPath'] ?? null);
         $penilai = $data['pejabatPenilai'];
         if (($penilai['nama'] ?? '') !== '') {
             self::addNameAndNip($kiri, $penilai['nama'], $penilai['nip']);
@@ -165,7 +165,7 @@ class LapkinWordExport
         $kiri = $ttd->addCell(4819, ['valign' => 'top']);
         $kiri->addText('Mengetahui,', [], ['alignment' => Jc::LEFT]);
         $kiri->addText($data['kepalaJabatan'], ['bold' => true], ['alignment' => Jc::LEFT]);
-        self::addSignatureSpace($kiri);
+        self::addSignatureSpace($kiri, $data['kepalaTtdPath'] ?? null);
         $penilai = $data['pejabatPenilai'];
         if (($penilai['nama'] ?? '') !== '') {
             self::addNameAndNip($kiri, $penilai['nama'], $penilai['nip']);

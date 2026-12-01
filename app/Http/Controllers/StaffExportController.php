@@ -50,6 +50,7 @@ class StaffExportController extends Controller
             'printDate' => $this->printDate($month, $year, $customTanggal),
             'pejabatPenilai' => $this->pejabatPenilai($user),
             'userTtdPath' => $user->ttdAbsolutePath(),
+            'kepalaTtdPath' => $this->kepalaTtdPath($user),
             'kop_anchor' => KuaSetting::get('kop_anchor', '1'),
             'fileName' => sprintf(
                 'Laporan_Kinerja_%s_%s_%s',
@@ -88,6 +89,7 @@ class StaffExportController extends Controller
             'signatureDate' => $this->signatureDate($month, $year, $customTanggal),
             'pejabatPenilai' => $this->pejabatPenilai($user),
             'userTtdPath' => $user->ttdAbsolutePath(),
+            'kepalaTtdPath' => $this->kepalaTtdPath($user),
             'kepalaJabatan' => $user->isKepala()
                 ? trim('Kepala Kemenag '.(KuaSetting::get('kabupaten', '') ?: ''))
                 : trim('Kepala KUA '.KuaSetting::get('kecamatan', '')),
@@ -161,6 +163,11 @@ class StaffExportController extends Controller
         $tanggal = $custom !== '' ? $custom : $this->printDate($month, $year);
 
         return trim(($kota !== '' ? $kota.', ' : '').$tanggal);
+    }
+
+    private function kepalaTtdPath(User $user): ?string
+    {
+        return KuaSetting::kepalaTtdPathFor($user);
     }
 
     private function kepala(): array

@@ -383,6 +383,49 @@
                             </div>
                         </div>
 
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mt-8 mb-4">Tanda Tangan Kepala KUA (Laporan Kinerja)</h3>
+                        <div class="grid grid-cols-1 gap-4">
+                            <div>
+                                <x-input-label for="kepala_ttd" value="Gambar Tanda Tangan (PNG/JPG/WEBP, maks 2MB)" />
+                                <input id="kepala_ttd" name="kepala_ttd" type="file" accept="image/png,image/jpeg,image/webp"
+                                       class="mt-1 block w-full text-sm text-gray-600 dark:text-gray-300 dark:text-gray-500 file:mr-4 file:rounded-md file:border-0 file:bg-teal-700 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-teal-800" />
+                                <p class="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-1">Dipakai pada kolom Pejabat Penilai di Laporan Kinerja &amp; Rekap. Tidak ditampilkan bila subjek laporan berrole Kepala KUA.</p>
+                                <x-input-error :messages="$errors->get('kepala_ttd')" class="mt-2" />
+
+                                @if (! empty($settings['kepala_ttd_path']['value']) && \Illuminate\Support\Facades\Storage::disk('public')->exists($settings['kepala_ttd_path']['value']))
+                                    <div class="mt-4 flex items-center gap-4">
+                                        <img src="{{ \Illuminate\Support\Facades\Storage::url($settings['kepala_ttd_path']['value']) }}"
+                                             alt="Tanda Tangan Kepala KUA" class="h-20 rounded-md border border-gray-200 dark:border-gray-700 object-contain p-1 bg-gray-50 dark:bg-gray-700/40" />
+                                        <label class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 dark:text-gray-500">
+                                            <input type="checkbox" name="kepala_ttd_hapus" value="1"
+                                                   class="rounded border-gray-300 text-teal-600 dark:text-teal-400 focus:ring-teal-500">
+                                            Hapus tanda tangan
+                                        </label>
+                                    </div>
+                                @endif
+                            </div>
+
+                            <div>
+                                <x-input-label value="Penanda Tanda Tangan di Laporan Kinerja" />
+                                <div class="mt-1 space-y-2">
+                                    <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 dark:text-gray-500">
+                                        <input type="radio" name="kepala_ttd_mode" value="anchor"
+                                               class="rounded-full border-gray-300 text-teal-600 dark:text-teal-400 focus:ring-teal-500"
+                                               {{ (old('kepala_ttd_mode', $settings['kepala_ttd_mode']['value'] ?: 'anchor') === 'anchor') ? 'checked' : '' }}>
+                                        Pakai Anchor (^)
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 dark:text-gray-500">
+                                        <input type="radio" name="kepala_ttd_mode" value="image"
+                                               class="rounded-full border-gray-300 text-teal-600 dark:text-teal-400 focus:ring-teal-500"
+                                               {{ (old('kepala_ttd_mode', $settings['kepala_ttd_mode']['value'] ?: 'anchor') === 'image') ? 'checked' : '' }}>
+                                        Pakai Gambar Tanda Tangan
+                                    </label>
+                                </div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-1">Jika "Gambar" dipilih tetapi belum ada gambar atau subjek laporan berrole Kepala, otomatis memakai anchor.</p>
+                                <x-input-error :messages="$errors->get('kepala_ttd_mode')" class="mt-2" />
+                            </div>
+                        </div>
+
                         <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mt-8 mb-4">Tanda Tangan</h3>
                         <div class="grid grid-cols-1 gap-4">
                             <div>

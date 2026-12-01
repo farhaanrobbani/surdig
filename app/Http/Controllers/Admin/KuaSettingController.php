@@ -62,6 +62,8 @@ class KuaSettingController extends Controller
                 'sk_kepala',
                 'kepala_kemenag_nama',
                 'kepala_kemenag_nip',
+                'kepala_ttd_path',
+                'kepala_ttd_mode',
                 'kop_anchor',
             ],
         ],
@@ -109,6 +111,9 @@ class KuaSettingController extends Controller
             'sk_kepala' => ['nullable', 'string', 'max:150'],
             'kepala_kemenag_nama' => ['nullable', 'string', 'max:150'],
             'kepala_kemenag_nip' => ['nullable', 'string', 'max:50'],
+            'kepala_ttd_mode' => ['nullable', 'in:anchor,image'],
+            'kepala_ttd' => ['sometimes', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
+            'kepala_ttd_hapus' => ['sometimes', 'in:1'],
             'kop_anchor' => ['nullable', 'in:1,0'],
             'logo' => ['sometimes', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
             'logo_hapus' => ['sometimes', 'in:1'],
@@ -198,6 +203,23 @@ class KuaSettingController extends Controller
             KuaSetting::set('logo2_path', '');
         }
 
+        if ($request->hasFile('kepala_ttd')) {
+            $old = KuaSetting::get('kepala_ttd_path');
+            if ($old && Storage::disk('public')->exists($old)) {
+                Storage::disk('public')->delete($old);
+            }
+
+            $path = $request->file('kepala_ttd')->store('kepala/signatures', 'public');
+            KuaSetting::set('kepala_ttd_path', $path);
+        } elseif ($request->boolean('kepala_ttd_hapus')) {
+            $old = KuaSetting::get('kepala_ttd_path');
+            if ($old && Storage::disk('public')->exists($old)) {
+                Storage::disk('public')->delete($old);
+            }
+
+            KuaSetting::set('kepala_ttd_path', '');
+        }
+
         if (isset($validated['link_terkait'])) {
             $rawLinks = json_decode($validated['link_terkait'], true);
             if (! is_array($rawLinks)) {
@@ -211,7 +233,7 @@ class KuaSettingController extends Controller
             $validated['link_terkait'] = json_encode($links, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         }
 
-        $ignored = ['hero', 'hero_hapus', 'bg', 'bg_hapus', 'logo', 'logo_hapus', 'logo2', 'logo2_hapus'];
+        $ignored = ['hero', 'hero_hapus', 'bg', 'bg_hapus', 'logo', 'logo_hapus', 'logo2', 'logo2_hapus', 'kepala_ttd', 'kepala_ttd_hapus'];
         $passwordFields = ['telegram_bot_token', 'telegram_chat_id'];
         foreach ($validated as $key => $value) {
             if (in_array($key, $ignored, true)) {
