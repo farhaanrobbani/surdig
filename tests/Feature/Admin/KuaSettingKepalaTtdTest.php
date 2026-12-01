@@ -38,6 +38,21 @@ class KuaSettingKepalaTtdTest extends TestCase
         Storage::disk('public')->assertExists($path);
     }
 
+    public function test_uploaded_kepala_signature_is_trimmed(): void
+    {
+        $this->actingAs($this->superadmin)
+            ->put(route('kua-settings.update'), $this->basePayload([
+                'kepala_ttd' => $this->paddedSignatureUpload(),
+            ]))
+            ->assertRedirect(route('kua-settings.edit'));
+
+        $path = KuaSetting::get('kepala_ttd_path');
+        $size = getimagesize(Storage::disk('public')->path($path));
+
+        $this->assertSame(92, $size[0]);
+        $this->assertSame(52, $size[1]);
+    }
+
     public function test_kepala_signature_can_be_replaced_and_old_file_is_deleted(): void
     {
         $oldPath = UploadedFile::fake()->image('lama.png', 200, 80)->store('kepala/signatures', 'public');
@@ -203,6 +218,21 @@ class KuaSettingKepalaTtdTest extends TestCase
             'alamat' => 'Jl. Contoh No. 1',
             'kepala_nama' => 'H. Contoh',
         ], $extra);
+    }
+
+    private function paddedSignatureUpload(): UploadedFile
+    {
+        $image = imagecreatetruecolor(200, 120);
+        imagealphablending($image, false);
+        imagesavealpha($image, true);
+        imagefilledrectangle($image, 0, 0, 199, 119, imagecolorallocatealpha($image, 0, 0, 0, 127));
+        imagefilledrectangle($image, 60, 40, 139, 79, imagecolorallocate($image, 0, 0, 0));
+
+        $path = tempnam(sys_get_temp_dir(), 'ttd').'.png';
+        imagepng($image, $path);
+        imagedestroy($image);
+
+        return new UploadedFile($path, 'ttd.png', 'image/png', null, true);
     }
 
     private function laporanData(?string $kepalaTtdPath): array

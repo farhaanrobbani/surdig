@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\KuaSetting;
+use App\Support\SignatureImageTrimmer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -210,6 +211,7 @@ class KuaSettingController extends Controller
             }
 
             $path = $request->file('kepala_ttd')->store('kepala/signatures', 'public');
+            SignatureImageTrimmer::trim(Storage::disk('public')->path($path));
             KuaSetting::set('kepala_ttd_path', $path);
         } elseif ($request->boolean('kepala_ttd_hapus')) {
             $old = KuaSetting::get('kepala_ttd_path');
