@@ -124,6 +124,31 @@
                             </p>
                         </div>
 
+                        <div class="mt-4">
+                            <x-input-label value="Tanda Tangan Pejabat Penilai" />
+                            <div class="mt-1 space-y-2">
+                                <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 dark:text-gray-500">
+                                    <input type="radio" name="ttd_mode" value="anchor"
+                                           class="rounded-full border-gray-300 text-teal-600 dark:text-teal-400 focus:ring-teal-500"
+                                           {{ $kepalaTtdMode !== 'image' ? 'checked' : '' }}>
+                                    Pakai Anchor (^)
+                                </label>
+                                <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 dark:text-gray-500">
+                                    <input type="radio" name="ttd_mode" value="image"
+                                           class="rounded-full border-gray-300 text-teal-600 dark:text-teal-400 focus:ring-teal-500"
+                                           {{ $kepalaTtdMode === 'image' ? 'checked' : '' }}>
+                                    Pakai Gambar Tanda Tangan
+                                </label>
+                            </div>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                @if ($kepalaTtdAvailable)
+                                    Bila subjek laporan berrole Kepala, tanda tangan tetap memakai anchor.
+                                @else
+                                    Gambar tanda tangan belum diunggah di Pengaturan Web, sehingga akan memakai anchor.
+                                @endif
+                            </p>
+                        </div>
+
                         <div class="mt-4 flex items-center justify-end gap-3">
                             <button type="button" @click="$dispatch('close-modal', 'export-rekap')"
                                     class="text-sm text-gray-600 dark:text-gray-300 hover:underline">Batal</button>
@@ -166,6 +191,31 @@
                                    class="mt-1 block w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-md shadow-sm text-sm" />
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                                 Kosongkan untuk memakai tanggal terakhir bulan.
+                            </p>
+                        </div>
+
+                        <div class="mt-4">
+                            <x-input-label value="Tanda Tangan Pejabat Penilai" />
+                            <div class="mt-1 space-y-2">
+                                <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 dark:text-gray-500">
+                                    <input type="radio" name="ttd_mode" value="anchor"
+                                           class="rounded-full border-gray-300 text-teal-600 dark:text-teal-400 focus:ring-teal-500"
+                                           {{ $kepalaTtdMode !== 'image' ? 'checked' : '' }}>
+                                    Pakai Anchor (^)
+                                </label>
+                                <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 dark:text-gray-500">
+                                    <input type="radio" name="ttd_mode" value="image"
+                                           class="rounded-full border-gray-300 text-teal-600 dark:text-teal-400 focus:ring-teal-500"
+                                           {{ $kepalaTtdMode === 'image' ? 'checked' : '' }}>
+                                    Pakai Gambar Tanda Tangan
+                                </label>
+                            </div>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                @if ($kepalaTtdAvailable)
+                                    Bila subjek laporan berrole Kepala, tanda tangan tetap memakai anchor.
+                                @else
+                                    Gambar tanda tangan belum diunggah di Pengaturan Web, sehingga akan memakai anchor.
+                                @endif
                             </p>
                         </div>
 

@@ -122,7 +122,7 @@
                 <div>Mengetahui,</div>
                 <div style="font-weight: bold;">{{ $kepalaJabatan }}</div>
                 @if (! empty($kepalaTtdPath ?? null))
-                    <div style="height: 78px;"><img src="{{ $kepalaTtdPath }}" style="max-height: 68px; max-width: 150px;"></div>
+                    <div style="height: 78px;"><img src="{{ $kepalaTtdPath }}" style="max-height: 76px; max-width: 168px;"></div>
                 @elseif (($kop_anchor ?? '1') !== '0')
                     <div style="height: 16px;"></div>
                     <div class="anchor">^</div>
@@ -138,7 +138,7 @@
                 <div>{{ $signatureDate }}</div>
                 <div style="font-weight: bold;">Pegawai</div>
                 @if (! empty($userTtdPath))
-                    <div style="height: 78px;"><img src="{{ $userTtdPath }}" style="max-height: 68px; max-width: 150px;"></div>
+                    <div style="height: 78px;"><img src="{{ $userTtdPath }}" style="max-height: 76px; max-width: 168px;"></div>
                 @else
                     <div style="height: 78px;"></div>
                 @endif

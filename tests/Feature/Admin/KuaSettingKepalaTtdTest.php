@@ -143,6 +143,59 @@ class KuaSettingKepalaTtdTest extends TestCase
         $this->assertStringContainsString('class="anchor">^', $html);
     }
 
+    public function test_kepala_signature_mode_argument_overrides_global_setting(): void
+    {
+        $path = UploadedFile::fake()->image('ttd.png', 200, 80)->store('kepala/signatures', 'public');
+        KuaSetting::set('kepala_ttd_path', $path);
+
+        $staff = User::factory()->create(['role' => User::ROLE_STAFF]);
+        $kepala = User::factory()->create(['role' => User::ROLE_KEPALA]);
+
+        KuaSetting::set('kepala_ttd_mode', 'anchor');
+        $this->assertSame(
+            Storage::disk('public')->path($path),
+            KuaSetting::kepalaTtdPathFor($staff, 'image')
+        );
+
+        KuaSetting::set('kepala_ttd_mode', 'image');
+        $this->assertNull(KuaSetting::kepalaTtdPathFor($staff, 'anchor'));
+        $this->assertNull(KuaSetting::kepalaTtdPathFor($kepala, 'image'));
+    }
+
+    public function test_export_page_shows_ttd_mode_selector(): void
+    {
+        $staff = User::factory()->create(['role' => User::ROLE_STAFF]);
+
+        $this->actingAs($staff)
+            ->get(route('kegiatan.export.index'))
+            ->assertOk()
+            ->assertSee('Tanda Tangan Pejabat Penilai')
+            ->assertSee('name="ttd_mode"', false);
+    }
+
+    public function test_export_routes_accept_ttd_mode_override(): void
+    {
+        $staff = User::factory()->create(['role' => User::ROLE_STAFF]);
+
+        $this->actingAs($staff)
+            ->get(route('kegiatan.export.laporan', [
+                'bulan' => 8,
+                'tahun' => 2026,
+                'ttd_mode' => 'image',
+            ]))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        $this->actingAs($staff)
+            ->get(route('kegiatan.export.rekap', [
+                'bulan' => 8,
+                'tahun' => 2026,
+                'ttd_mode' => 'anchor',
+            ]))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
     private function basePayload(array $extra = []): array
     {
         return array_merge([

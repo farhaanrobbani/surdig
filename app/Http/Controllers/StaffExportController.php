@@ -26,6 +26,8 @@ class StaffExportController extends Controller
             'selectedUserId' => $user->canManageContent() ? $request->integer('user_id') : null,
             'month' => $month,
             'year' => $year,
+            'kepalaTtdMode' => $this->defaultTtdMode(),
+            'kepalaTtdAvailable' => KuaSetting::kepalaTtdUrl() !== null,
         ]);
     }
 
@@ -36,6 +38,7 @@ class StaffExportController extends Controller
         $year = $this->year($request);
 
         $customTanggal = trim((string) $request->string('tanggal_ttd', '')->limit(100));
+        $ttdMode = $this->ttdMode($request);
 
         $data = [
             'user' => $user,
@@ -50,7 +53,7 @@ class StaffExportController extends Controller
             'printDate' => $this->printDate($month, $year, $customTanggal),
             'pejabatPenilai' => $this->pejabatPenilai($user),
             'userTtdPath' => $user->ttdAbsolutePath(),
-            'kepalaTtdPath' => $this->kepalaTtdPath($user),
+            'kepalaTtdPath' => KuaSetting::kepalaTtdPathFor($user, $ttdMode),
             'kop_anchor' => KuaSetting::get('kop_anchor', '1'),
             'fileName' => sprintf(
                 'Laporan_Kinerja_%s_%s_%s',
@@ -77,6 +80,7 @@ class StaffExportController extends Controller
         $totalHariKerja = min(max($request->integer('total_hari_kerja', 22), 0), 31);
 
         $customTanggal = trim((string) $request->string('tanggal_ttd', '')->limit(100));
+        $ttdMode = $this->ttdMode($request);
 
         $data = [
             'user' => $user,
@@ -89,7 +93,7 @@ class StaffExportController extends Controller
             'signatureDate' => $this->signatureDate($month, $year, $customTanggal),
             'pejabatPenilai' => $this->pejabatPenilai($user),
             'userTtdPath' => $user->ttdAbsolutePath(),
-            'kepalaTtdPath' => $this->kepalaTtdPath($user),
+            'kepalaTtdPath' => KuaSetting::kepalaTtdPathFor($user, $ttdMode),
             'kepalaJabatan' => $user->isKepala()
                 ? trim('Kepala Kemenag '.(KuaSetting::get('kabupaten', '') ?: ''))
                 : trim('Kepala KUA '.KuaSetting::get('kecamatan', '')),
@@ -165,9 +169,18 @@ class StaffExportController extends Controller
         return trim(($kota !== '' ? $kota.', ' : '').$tanggal);
     }
 
-    private function kepalaTtdPath(User $user): ?string
+    private function defaultTtdMode(): string
     {
-        return KuaSetting::kepalaTtdPathFor($user);
+        $mode = KuaSetting::get('kepala_ttd_mode', 'anchor');
+
+        return in_array($mode, ['anchor', 'image'], true) ? $mode : 'anchor';
+    }
+
+    private function ttdMode(Request $request): string
+    {
+        $mode = $request->string('ttd_mode')->toString();
+
+        return in_array($mode, ['anchor', 'image'], true) ? $mode : $this->defaultTtdMode();
     }
 
     private function kepala(): array

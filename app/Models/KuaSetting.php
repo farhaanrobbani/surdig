@@ -74,9 +74,11 @@ class KuaSetting extends Model
         }
     }
 
-    public static function kepalaTtdPathFor(User $user): ?string
+    public static function kepalaTtdPathFor(User $user, ?string $mode = null): ?string
     {
-        if ($user->isKepala() || static::get('kepala_ttd_mode', 'anchor') !== 'image') {
+        $mode = $mode ?: static::get('kepala_ttd_mode', 'anchor');
+
+        if ($user->isKepala() || $mode !== 'image') {
             return null;
         }
 

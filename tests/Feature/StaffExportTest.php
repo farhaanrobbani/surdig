@@ -425,7 +425,7 @@ class StaffExportTest extends TestCase
             'userTtdPath' => $ttdPath,
         ])->render();
 
-        $this->assertStringContainsString('max-height: 80px', $laporan);
+        $this->assertStringContainsString('max-height: 88px', $laporan);
         $this->assertStringContainsString('<img src="'.$ttdPath.'"', $laporan);
 
         $rekap = view('pdf.rekap-laporan-kinerja', [
@@ -441,7 +441,7 @@ class StaffExportTest extends TestCase
             'userTtdPath' => $ttdPath,
         ])->render();
 
-        $this->assertStringContainsString('max-height: 68px', $rekap);
+        $this->assertStringContainsString('max-height: 76px', $rekap);
 
         $laporanNoTtd = view('pdf.laporan-kinerja', [
             'user' => $this->staff,
