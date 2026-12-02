@@ -471,7 +471,7 @@ class StaffExportTest extends TestCase
         ])->render();
 
         $this->assertStringContainsString(
-            'display: block; max-height: 135px; max-width: 250px; margin-top: 6px; margin-left: -50px;',
+            'display: block; max-height: 110px; max-width: 200px; margin-left: -50px;',
             $laporan
         );
     }
@@ -497,7 +497,7 @@ class StaffExportTest extends TestCase
         ])->render();
 
         $this->assertStringContainsString(
-            'display: block; max-height: 135px; max-width: 250px; margin-top: 6px; margin-left: -50px;',
+            'display: block; max-height: 105px; max-width: 190px; margin-left: -50px;',
             $rekap
         );
     }
