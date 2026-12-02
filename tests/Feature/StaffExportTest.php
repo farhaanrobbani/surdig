@@ -476,6 +476,32 @@ class StaffExportTest extends TestCase
         );
     }
 
+    public function test_pdf_rekap_renders_kepala_signature_larger_and_shifted_left(): void
+    {
+        Storage::fake('public');
+        $path = UploadedFile::fake()->image('kepala.png', 200, 80)->store('kepala/signatures', 'public');
+        $ttdPath = Storage::disk('public')->path($path);
+
+        $rekap = view('pdf.rekap-laporan-kinerja', [
+            'user' => $this->staff,
+            'monthName' => 'Agustus',
+            'year' => 2026,
+            'instansi' => 'KUA Ampelgading',
+            'totalHariKerja' => 22,
+            'signatureDate' => '31 Agustus 2026',
+            'pejabatPenilai' => ['nama' => 'H. Kepala KUA', 'nip' => '197001011990011001'],
+            'kepalaJabatan' => 'Kepala KUA Ampelgading',
+            'kepalaTtdPath' => $ttdPath,
+            'kop_anchor' => '1',
+            'userTtdPath' => $ttdPath,
+        ])->render();
+
+        $this->assertStringContainsString(
+            'display: block; max-height: 135px; max-width: 250px; margin-top: 6px; margin-left: -50px;',
+            $rekap
+        );
+    }
+
     private function laporanWordDocument(array $extra, ?User $as = null): string
     {
         $response = $this->actingAs($as ?? $this->staff)->get(route('kegiatan.export.laporan', array_merge([
