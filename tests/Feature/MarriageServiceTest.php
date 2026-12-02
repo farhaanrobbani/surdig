@@ -19,7 +19,7 @@ class MarriageServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->user = User::factory()->create(['role' => User::ROLE_KEPALA]);
+        $this->user = User::factory()->create(['role' => User::ROLE_SUPERADMIN]);
     }
 
     public function test_staff_can_access_create_and_edit_forms(): void

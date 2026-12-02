@@ -19,7 +19,7 @@ class ServicesAnnouncementsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->user = User::factory()->create(['role' => User::ROLE_KEPALA]);
+        $this->user = User::factory()->create(['role' => User::ROLE_SUPERADMIN]);
     }
 
     private function layanan(): NavbarItem

@@ -44,7 +44,7 @@ class LapkinTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_operator_and_kepala_can_access_master_data_harian(): void
+    public function test_operator_can_access_master_data_harian_and_kepala_cannot(): void
     {
         $this->actingAs($this->operator)
             ->get(route('kua-daily.index'))
@@ -52,7 +52,7 @@ class LapkinTest extends TestCase
 
         $this->actingAs($this->kepala)
             ->get(route('kua-daily.index'))
-            ->assertOk();
+            ->assertForbidden();
     }
 
     public function test_master_data_harian_date_cell_links_to_edit(): void
@@ -301,7 +301,7 @@ class LapkinTest extends TestCase
         $this->createActivity($this->operator);
 
         $response = $this->actingAs($this->staff)
-            ->get(route('kegiatan.index'));
+            ->get(route('kegiatan.index', ['bulan' => 8, 'tahun' => 2026]));
 
         $response->assertOk()->assertSee('Kegiatan staf');
         $response->assertDontSee('Kegiatan operator');

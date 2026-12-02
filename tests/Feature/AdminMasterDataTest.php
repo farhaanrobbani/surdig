@@ -19,7 +19,7 @@ class AdminMasterDataTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->user = User::factory()->create(['role' => User::ROLE_KEPALA]);
+        $this->user = User::factory()->create(['role' => User::ROLE_SUPERADMIN]);
     }
 
     public function test_staff_can_view_letter_types_list(): void
@@ -49,6 +49,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKX',
                 'name' => 'Surat Keterangan X',
+                'permohonan_judul' => 'Surat Permohonan',
                 'description' => 'Tes',
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 1],
@@ -67,6 +68,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKY',
                 'name' => 'Surat Keterangan Y',
+                'permohonan_judul' => 'Surat Permohonan',
                 'description' => 'Tanpa centang aktif/tampil',
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 1],
@@ -83,6 +85,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKZ',
                 'name' => 'Surat Keterangan Z',
+                'permohonan_judul' => 'Surat Permohonan',
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 1],
                     ['name' => 'nik', 'label' => 'NIK', 'type' => 'text', 'required' => 1],
@@ -103,6 +106,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKO',
                 'name' => 'Surat Keterangan Opsi',
+                'permohonan_judul' => 'Surat Permohonan',
                 'fields' => [
                     ['name' => 'jenis', 'label' => 'Jenis', 'type' => 'select', 'required' => 1, 'options' => ['Pria, Wanita']],
                 ],
@@ -119,6 +123,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKP',
                 'name' => 'Surat Keterangan Opsi Bersih',
+                'permohonan_judul' => 'Surat Permohonan',
                 'fields' => [
                     ['name' => 'alasan', 'label' => 'Alasan', 'type' => 'select', 'required' => 1, 'options' => ['Ekonomi,  Ekonomi , Perselisihan', '']],
                 ],
@@ -135,6 +140,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKQ2',
                 'name' => 'Surat Keterangan Tanpa Opsi',
+                'permohonan_judul' => 'Surat Permohonan',
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 1, 'options' => ['']],
                 ],
@@ -151,6 +157,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKR',
                 'name' => 'Surat Keterangan Internal',
+                'permohonan_judul' => 'Surat Permohonan',
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 1, 'internal' => 1],
                 ],
@@ -167,6 +174,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKQ',
                 'name' => 'Surat Keterangan Q',
+                'permohonan_judul' => 'Surat Permohonan',
                 'description' => 'Tes narasi',
                 'permohonan_body' => "Memohon agar diterbitkan Surat atas nama [nama].\n\nDemikian Surat Permohonan ini kami buat.",
                 'fields' => [
@@ -184,6 +192,7 @@ class AdminMasterDataTest extends TestCase
             ->put(route('letter-types.update', $type), [
                 'code' => 'SKQ',
                 'name' => 'Surat Keterangan Q',
+                'permohonan_judul' => 'Surat Permohonan',
                 'description' => 'Tes narasi',
                 'permohonan_body' => 'Narasi diperbarui.',
                 'fields' => [
@@ -201,6 +210,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKI',
                 'name' => 'Surat Keterangan I',
+                'permohonan_judul' => 'Surat Permohonan',
                 'permohonan_informasi' => "Berkas yang dibawa:\n- KTP\n- KK",
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 1],
@@ -215,6 +225,7 @@ class AdminMasterDataTest extends TestCase
             ->put(route('letter-types.update', $type), [
                 'code' => 'SKI',
                 'name' => 'Surat Keterangan I',
+                'permohonan_judul' => 'Surat Permohonan',
                 'permohonan_informasi' => 'Hanya KTP',
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 1],
@@ -242,6 +253,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SQP',
                 'name' => 'Surat Keterangan QP',
+                'permohonan_judul' => 'Surat Permohonan',
                 'description' => 'Tes field permohonan',
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 1],
@@ -414,6 +426,7 @@ class AdminMasterDataTest extends TestCase
             ->put(route('letter-types.update', $type), [
                 'code' => $type->code,
                 'name' => $type->name,
+                'permohonan_judul' => 'Surat Permohonan',
                 'description' => $type->description,
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 1],
@@ -434,6 +447,7 @@ class AdminMasterDataTest extends TestCase
             ->put(route('letter-types.update', $type), [
                 'code' => $type->code,
                 'name' => $type->name,
+                'permohonan_judul' => 'Surat Permohonan',
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 0],
                 ],
@@ -450,6 +464,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKW',
                 'name' => 'Surat Keterangan W',
+                'permohonan_judul' => 'Surat Permohonan',
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 'on'],
                     ['name' => 'nik', 'label' => 'NIK', 'type' => 'text', 'required' => 0],
@@ -528,6 +543,7 @@ class AdminMasterDataTest extends TestCase
             ->post(route('letter-types.store'), [
                 'code' => 'SKS',
                 'name' => 'Surat Keterangan S',
+                'permohonan_judul' => 'Surat Permohonan',
                 'permohonan_body' => '<script></script><p>Memohon surat atas nama [nama].</p>',
                 'fields' => [
                     ['name' => 'nama', 'label' => 'Nama', 'type' => 'text', 'required' => 1],

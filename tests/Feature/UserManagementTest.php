@@ -12,14 +12,14 @@ class UserManagementTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_kepala_can_view_user_list(): void
+    public function test_superadmin_can_view_user_list(): void
     {
-        $kepala = User::factory()->role(User::ROLE_KEPALA)->create();
+        $admin = User::factory()->role(User::ROLE_SUPERADMIN)->create();
 
-        $this->actingAs($kepala)
+        $this->actingAs($admin)
             ->get(route('users.index'))
             ->assertOk()
-            ->assertSee($kepala->email);
+            ->assertSee($admin->email);
     }
 
     public function test_staff_cannot_access_user_management(): void
@@ -35,11 +35,11 @@ class UserManagementTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_kepala_can_create_user(): void
+    public function test_superadmin_can_create_user(): void
     {
-        $kepala = User::factory()->role(User::ROLE_KEPALA)->create();
+        $admin = User::factory()->role(User::ROLE_SUPERADMIN)->create();
 
-        $this->actingAs($kepala)
+        $this->actingAs($admin)
             ->post(route('users.store'), [
                 'name' => 'Staf Baru',
                 'email' => 'stafbaru@kua.local',
@@ -61,11 +61,11 @@ class UserManagementTest extends TestCase
         $this->assertNotNull($created->email_verified_at);
     }
 
-    public function test_kepala_can_create_operator_user(): void
+    public function test_superadmin_can_create_operator_user(): void
     {
-        $kepala = User::factory()->role(User::ROLE_KEPALA)->create();
+        $admin = User::factory()->role(User::ROLE_SUPERADMIN)->create();
 
-        $this->actingAs($kepala)
+        $this->actingAs($admin)
             ->post(route('users.store'), [
                 'name' => 'Operator Baru',
                 'email' => 'operatorbaru@kua.local',
@@ -86,10 +86,10 @@ class UserManagementTest extends TestCase
 
     public function test_create_user_requires_valid_role_and_unique_email(): void
     {
-        $kepala = User::factory()->role(User::ROLE_KEPALA)->create();
+        $admin = User::factory()->role(User::ROLE_SUPERADMIN)->create();
         $staff = User::factory()->create(['email' => 'sama@kua.local']);
 
-        $this->actingAs($kepala)
+        $this->actingAs($admin)
             ->post(route('users.store'), [
                 'name' => 'X',
                 'email' => $staff->email,
@@ -100,12 +100,12 @@ class UserManagementTest extends TestCase
             ->assertSessionHasErrors(['email', 'role']);
     }
 
-    public function test_kepala_can_update_user_without_changing_password(): void
+    public function test_superadmin_can_update_user_without_changing_password(): void
     {
-        $kepala = User::factory()->role(User::ROLE_KEPALA)->create();
+        $admin = User::factory()->role(User::ROLE_SUPERADMIN)->create();
         $staff = User::factory()->create(['password' => 'passwordlama']);
 
-        $this->actingAs($kepala)
+        $this->actingAs($admin)
             ->put(route('users.update', $staff), [
                 'name' => 'Nama Baru',
                 'email' => $staff->email,
@@ -142,12 +142,12 @@ class UserManagementTest extends TestCase
         Storage::disk('public')->assertExists($staff->ttd_url);
     }
 
-    public function test_kepala_can_reset_user_password(): void
+    public function test_superadmin_can_reset_user_password(): void
     {
-        $kepala = User::factory()->role(User::ROLE_KEPALA)->create();
+        $admin = User::factory()->role(User::ROLE_SUPERADMIN)->create();
         $staff = User::factory()->create();
 
-        $this->actingAs($kepala)
+        $this->actingAs($admin)
             ->put(route('users.update', $staff), [
                 'name' => $staff->name,
                 'email' => $staff->email,
@@ -161,12 +161,12 @@ class UserManagementTest extends TestCase
         $this->assertTrue(password_verify('passwordbaru', $staff->fresh()->password));
     }
 
-    public function test_kepala_can_deactivate_and_delete_user(): void
+    public function test_superadmin_can_deactivate_and_delete_user(): void
     {
-        $kepala = User::factory()->role(User::ROLE_KEPALA)->create();
+        $admin = User::factory()->role(User::ROLE_SUPERADMIN)->create();
         $staff = User::factory()->create();
 
-        $this->actingAs($kepala)
+        $this->actingAs($admin)
             ->put(route('users.update', $staff), [
                 'name' => $staff->name,
                 'email' => $staff->email,
@@ -176,32 +176,32 @@ class UserManagementTest extends TestCase
 
         $this->assertFalse((bool) $staff->fresh()->is_active);
 
-        $this->actingAs($kepala)
+        $this->actingAs($admin)
             ->delete(route('users.destroy', $staff))
             ->assertRedirect(route('users.index'));
 
         $this->assertDatabaseMissing('users', ['id' => $staff->id]);
     }
 
-    public function test_kepala_cannot_delete_or_edit_own_account(): void
+    public function test_superadmin_cannot_delete_or_edit_own_account(): void
     {
-        $kepala = User::factory()->role(User::ROLE_KEPALA)->create();
+        $admin = User::factory()->role(User::ROLE_SUPERADMIN)->create();
 
-        $this->actingAs($kepala)
-            ->delete(route('users.destroy', $kepala))
+        $this->actingAs($admin)
+            ->delete(route('users.destroy', $admin))
             ->assertSessionHasErrors('user');
 
-        $this->assertDatabaseHas('users', ['id' => $kepala->id]);
+        $this->assertDatabaseHas('users', ['id' => $admin->id]);
 
-        $this->actingAs($kepala)
-            ->put(route('users.update', $kepala), [
+        $this->actingAs($admin)
+            ->put(route('users.update', $admin), [
                 'name' => 'Berubah',
-                'email' => $kepala->email,
+                'email' => $admin->email,
                 'role' => User::ROLE_KEPALA,
             ])
             ->assertSessionHasErrors('user');
 
-        $this->assertSame($kepala->name, $kepala->fresh()->name);
+        $this->assertSame($admin->name, $admin->fresh()->name);
     }
 
     public function test_inactive_user_cannot_login(): void
