@@ -454,6 +454,28 @@ class StaffExportTest extends TestCase
         $this->assertStringNotContainsString('<img', $laporanNoTtd);
     }
 
+    public function test_pdf_laporan_renders_kepala_signature_larger_and_shifted_left(): void
+    {
+        Storage::fake('public');
+        $path = UploadedFile::fake()->image('kepala.png', 200, 80)->store('kepala/signatures', 'public');
+        $ttdPath = Storage::disk('public')->path($path);
+
+        $laporan = view('pdf.laporan-kinerja', [
+            'user' => $this->staff,
+            'activities' => collect(),
+            'pejabatPenilai' => ['nama' => 'H. Kepala KUA', 'nip' => '197001011990011001'],
+            'kepalaTtdPath' => $ttdPath,
+            'kop_anchor' => '1',
+            'printDate' => '31 Agustus 2026',
+            'userTtdPath' => $ttdPath,
+        ])->render();
+
+        $this->assertStringContainsString(
+            'display: block; max-height: 108px; max-width: 220px; margin-left: -32px;',
+            $laporan
+        );
+    }
+
     private function laporanWordDocument(array $extra, ?User $as = null): string
     {
         $response = $this->actingAs($as ?? $this->staff)->get(route('kegiatan.export.laporan', array_merge([

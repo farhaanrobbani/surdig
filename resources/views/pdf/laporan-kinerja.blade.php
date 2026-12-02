@@ -114,7 +114,7 @@
             <td>
                 <div>Pejabat Penilai</div>
                 @if (! empty($kepalaTtdPath ?? null))
-                    <div style="height: 90px;"><img src="{{ $kepalaTtdPath }}" style="max-height: 88px; max-width: 190px;"></div>
+                    <div style="height: 90px;"><img src="{{ $kepalaTtdPath }}" style="display: block; max-height: 108px; max-width: 220px; margin-left: -32px;"></div>
                 @elseif (($kop_anchor ?? '1') !== '0')
                     <div style="height: 16px;"></div>
                     <div class="anchor">^</div>
