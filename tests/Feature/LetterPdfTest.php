@@ -416,8 +416,8 @@ class LetterPdfTest extends TestCase
             'kopFooterEnabled' => true,
         ]);
 
-        $this->assertStringContainsString('bottom: -2.7cm', $html);
-        $this->assertStringContainsString('left: -3cm', $html);
+        $this->assertStringContainsString('bottom: -1.5cm', $html);
+        $this->assertStringContainsString('left: 0', $html);
         $this->assertStringContainsString('padding-left: 0', $html);
         $this->assertStringContainsString('Footer Budi &lt;b&gt;Santoso&lt;/b&gt; - SKU.001/KUA.VIII/2026', $html);
         $this->assertStringNotContainsString('[nama]', $html);
