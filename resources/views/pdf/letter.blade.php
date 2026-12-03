@@ -121,6 +121,7 @@
         {!! $body !!}
     </div>
 
+    @if ($ttdEnabled ?? true)
     <div class="ttd">
         <div class="blok">
             @if ($letter->tampilkan_tanggal_ttd ?? true)
@@ -138,6 +139,7 @@
             @endif
         </div>
     </div>
+    @endif
 
     @if (($kopFooterEnabled ?? false) && ! empty($kopFooter))
         <div class="footer-surat">{!! $kopFooter !!}</div>

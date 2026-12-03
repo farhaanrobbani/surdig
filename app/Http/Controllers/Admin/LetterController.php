@@ -252,6 +252,7 @@ class LetterController extends Controller
             'kopLines' => PdfSupport::parseKopTeks($settings['kop_teks']),
             'kopFooter' => $letter->renderFooter(),
             'kopFooterEnabled' => $letter->letterType?->kop_footer_enabled ?? false,
+            'ttdEnabled' => $letter->letterType?->tampilkan_ttd ?? true,
             'kopSizes' => [
                 'judul' => (float) ($settings['kop_ukuran_judul'] ?: 17),
                 'sub' => (float) ($settings['kop_ukuran_sub'] ?: 13),
