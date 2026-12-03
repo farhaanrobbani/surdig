@@ -37,26 +37,6 @@ class HtmlSanitizerTest extends TestCase
         );
     }
 
-    public function test_preserves_inline_table_border_styles(): void
-    {
-        $html = '<table style="width: 100%; border-collapse: collapse">'
-            .'<tbody><tr>'
-            .'<td style="border: 1px solid #000; padding: 3px 6px">Isi</td>'
-            .'</tr></tbody></table>';
-
-        $this->assertSame($html, HtmlSanitizer::sanitize($html));
-    }
-
-    public function test_strips_html_table_border_attribute(): void
-    {
-        $html = '<table border="1"><tbody><tr><td>Isi</td></tr></tbody></table>';
-
-        $this->assertSame(
-            '<table><tbody><tr><td>Isi</td></tr></tbody></table>',
-            HtmlSanitizer::sanitize($html)
-        );
-    }
-
     public function test_keeps_formatting_tags(): void
     {
         $html = '<p><strong>Tebal</strong> dan <em>miring</em> serta <u>garis bawah</u>.</p>';

@@ -174,17 +174,6 @@
                     </label>
                     <x-input-error :messages="$errors->get('kop_enabled')" class="mt-2" />
 
-                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mt-8 mb-2">TTD Kepala</h3>
-                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 mb-3">Blok tanda tangan Kepala di bagian bawah isi surat. Nonaktifkan untuk formulir yang sudah memiliki blok tanda tangan sendiri di dalam isi.</p>
-                    <label class="flex items-center">
-                        <input type="hidden" name="tampilkan_ttd" value="0">
-                        <input type="checkbox" name="tampilkan_ttd" value="1"
-                               @checked((bool) old('tampilkan_ttd', $letterType->tampilkan_ttd))
-                               class="rounded border-gray-300 text-teal-600 focus:ring-teal-500" />
-                        <span class="ms-2 text-sm text-gray-700 dark:text-gray-300 dark:text-gray-500">Tampilkan blok TTD Kepala di bawah isi surat</span>
-                    </label>
-                    <x-input-error :messages="$errors->get('tampilkan_ttd')" class="mt-2" />
-
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mt-8 mb-2">Footer Surat</h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 mb-3">Teks footer tampil di bagian paling bawah halaman PDF surat jenis ini dan bisa berbeda antar jenis surat.</p>
                     <div class="grid grid-cols-1 gap-4">

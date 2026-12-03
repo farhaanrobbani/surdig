@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['code', 'name', 'permohonan_judul', 'description', 'permohonan_body', 'permohonan_informasi', 'permohonan_fields', 'fields', 'active', 'publik', 'kop_footer', 'kop_footer_enabled', 'kop_enabled', 'tampilkan_ttd'])]
+#[Fillable(['code', 'name', 'permohonan_judul', 'description', 'permohonan_body', 'permohonan_informasi', 'permohonan_fields', 'fields', 'active', 'publik', 'kop_footer', 'kop_footer_enabled', 'kop_enabled'])]
 class LetterType extends Model
 {
     use HasFactory;
@@ -64,7 +64,6 @@ class LetterType extends Model
             'publik' => 'boolean',
             'kop_footer_enabled' => 'boolean',
             'kop_enabled' => 'boolean',
-            'tampilkan_ttd' => 'boolean',
         ];
     }
 }

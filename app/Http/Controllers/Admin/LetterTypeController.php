@@ -101,7 +101,6 @@ class LetterTypeController extends Controller
             'kop_footer' => ['nullable', 'string', 'max:5000'],
             'kop_footer_enabled' => ['sometimes', 'boolean'],
             'kop_enabled' => ['sometimes', 'boolean'],
-            'tampilkan_ttd' => ['sometimes', 'boolean'],
         ]);
 
         if (! blank($data['permohonan_body'] ?? null)) {
@@ -120,10 +119,6 @@ class LetterTypeController extends Controller
 
         if ($request->has('kop_enabled')) {
             $data['kop_enabled'] = $request->boolean('kop_enabled');
-        }
-
-        if ($request->has('tampilkan_ttd')) {
-            $data['tampilkan_ttd'] = $request->boolean('tampilkan_ttd');
         }
 
         return $data;

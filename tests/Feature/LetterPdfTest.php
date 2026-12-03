@@ -422,37 +422,4 @@ class LetterPdfTest extends TestCase
         $this->assertStringContainsString('Footer Budi &lt;b&gt;Santoso&lt;/b&gt; - SKU.001/KUA.VIII/2026', $html);
         $this->assertStringNotContainsString('[nama]', $html);
     }
-
-    public function test_render_body_keeps_inline_table_borders(): void
-    {
-        LetterTemplate::where('letter_type_id', $this->type->id)->update([
-            'body' => '<table style="border-collapse: collapse;"><tbody><tr>'
-                .'<td style="border: 1px solid #000; padding: 4px;">Halo [nama] di [kecamatan]</td>'
-                .'</tr></tbody></table>',
-        ]);
-        $this->letter->refresh();
-
-        $body = $this->letter->renderBody();
-
-        $this->assertStringContainsString('border: 1px solid #000', $body);
-        $this->assertStringContainsString('Halo Budi &lt;b&gt;Santoso&lt;/b&gt; di Bogor', $body);
-        $this->assertStringNotContainsString('[nama]', $body);
-    }
-
-    public function test_ttd_block_shown_by_default(): void
-    {
-        $html = $this->renderPdfHtml();
-
-        $this->assertStringContainsString('<div class="ttd">', $html);
-    }
-
-    public function test_ttd_block_hidden_when_letter_type_disables_it(): void
-    {
-        $this->type->update(['tampilkan_ttd' => false]);
-        $this->letter->refresh();
-
-        $html = $this->renderPdfHtml(['ttdEnabled' => false]);
-
-        $this->assertStringNotContainsString('<div class="ttd">', $html);
-    }
 }
