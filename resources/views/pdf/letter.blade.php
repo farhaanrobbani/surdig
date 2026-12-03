@@ -38,7 +38,7 @@
         .ttd .anchor { font-size: 16px; font-weight: bold; margin: 6px 0; }
         .ttd .nama { font-weight: bold; text-decoration: underline; margin-top: 28px; }
         .ttd .nip { font-size: 11px; line-height: 1; }
-        .footer-surat { position: fixed; bottom: 1cm; left: 0; right: 0; padding-left: 0.8cm; padding-right: 0.8cm; text-align: left; font-size: 11px; line-height: 1.4; color: #111; }
+        .footer-surat { position: fixed; bottom: 0.3cm; left: 0; right: 0; padding-left: 0.8cm; padding-right: 0.8cm; text-align: left; font-size: 11px; line-height: 1.4; color: #111; }
     </style>
 </head>
 <body>
@@ -140,7 +140,7 @@
     </div>
 
     @if (($kopFooterEnabled ?? false) && ! empty($kopFooter))
-        <div class="footer-surat">{{ $kopFooter }}</div>
+        <div class="footer-surat">{!! $kopFooter !!}</div>
     @endif
 </body>
 </html>

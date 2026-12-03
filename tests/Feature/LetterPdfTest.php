@@ -385,4 +385,39 @@ class LetterPdfTest extends TestCase
         $this->assertStringContainsString('Budi &lt;b&gt;Santoso&lt;/b&gt;', $body);
         $this->assertStringContainsString('<p>Menerangkan bahwa:</p>', $body);
     }
+
+    public function test_render_footer_replaces_placeholders_and_escapes_html(): void
+    {
+        $this->type->update([
+            'kop_footer' => "Footer untuk [nama] - [nomor] - [kecamatan].\nBaris kedua [perihal].",
+        ]);
+        $this->letter->refresh();
+
+        $footer = $this->letter->renderFooter();
+
+        $this->assertStringContainsString('Budi &lt;b&gt;Santoso&lt;/b&gt;', $footer);
+        $this->assertStringContainsString('SKU.001/KUA.VIII/2026', $footer);
+        $this->assertStringContainsString('Bogor', $footer);
+        $this->assertStringContainsString('Keterangan Domisili', $footer);
+        $this->assertStringContainsString('<br>', $footer);
+        $this->assertStringNotContainsString('<b>', $footer);
+    }
+
+    public function test_footer_renders_with_placeholders_and_lower_position(): void
+    {
+        $this->type->update([
+            'kop_footer' => 'Footer [nama] - [nomor]',
+            'kop_footer_enabled' => true,
+        ]);
+        $this->letter->refresh();
+
+        $html = $this->renderPdfHtml([
+            'kopFooter' => $this->letter->renderFooter(),
+            'kopFooterEnabled' => true,
+        ]);
+
+        $this->assertStringContainsString('bottom: 0.3cm', $html);
+        $this->assertStringContainsString('Footer Budi &lt;b&gt;Santoso&lt;/b&gt; - SKU.001/KUA.VIII/2026', $html);
+        $this->assertStringNotContainsString('[nama]', $html);
+    }
 }

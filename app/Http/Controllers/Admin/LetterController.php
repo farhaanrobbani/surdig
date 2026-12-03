@@ -250,7 +250,7 @@ class LetterController extends Controller
             'body' => PdfSupport::resolveLocalImages($letter->renderBody()),
             'kopEnabled' => $letter->letterType?->kop_enabled ?? true,
             'kopLines' => PdfSupport::parseKopTeks($settings['kop_teks']),
-            'kopFooter' => $letter->letterType?->kop_footer ?? null,
+            'kopFooter' => $letter->renderFooter(),
             'kopFooterEnabled' => $letter->letterType?->kop_footer_enabled ?? false,
             'kopSizes' => [
                 'judul' => (float) ($settings['kop_ukuran_judul'] ?: 17),

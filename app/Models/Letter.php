@@ -72,8 +72,37 @@ class Letter extends Model
             return 'Template surat belum tersedia untuk jenis surat ini.';
         }
 
+        $body = ColonTableFormatter::format(HtmlSanitizer::toHtml($template->body));
+        foreach ($this->placeholderValues() as $key => $value) {
+            $body = str_replace('[' . $key . ']', e((string) $value), $body);
+        }
+
+        return HtmlSanitizer::sanitize($body);
+    }
+
+    public function renderFooter(): string
+    {
+        $footer = trim((string) ($this->letterType?->kop_footer ?? ''));
+
+        if ($footer === '') {
+            return '';
+        }
+
+        $footer = e($footer);
+        foreach ($this->placeholderValues() as $key => $value) {
+            $footer = str_replace('[' . $key . ']', e((string) $value), $footer);
+        }
+
+        return nl2br($footer, false);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function placeholderValues(): array
+    {
         $values = [];
-        foreach ($this->letterType->fields ?? [] as $field) {
+        foreach ($this->letterType?->fields ?? [] as $field) {
             $values[$field['name']] = $this->data[$field['name']] ?? '';
         }
 
@@ -89,12 +118,7 @@ class Letter extends Model
             }
         }
 
-        $body = ColonTableFormatter::format(HtmlSanitizer::toHtml($template->body));
-        foreach ($values as $key => $value) {
-            $body = str_replace('[' . $key . ']', e((string) $value), $body);
-        }
-
-        return HtmlSanitizer::sanitize($body);
+        return $values;
     }
 
     public static function defaultHeader(): string

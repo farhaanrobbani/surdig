@@ -197,8 +197,12 @@
                             <x-input-label for="kop_footer" value="Isi Teks Footer Surat" />
                             <textarea id="kop_footer" name="kop_footer" rows="3"
                                       class="mt-1 block w-full border-gray-300 focus:border-teal-500 focus:ring-teal-500 rounded-md shadow-sm text-sm"
-                                      placeholder="Contoh: Surat ini diterbitkan secara elektronik melalui sistem surat digital KUA.">{{ old('kop_footer', $source?->kop_footer) }}</textarea>
+                                      placeholder="Contoh: Surat ini diterbitkan secara elektronik melalui sistem surat digital KUA untuk [nama].">{{ old('kop_footer', $source?->kop_footer) }}</textarea>
                             <x-input-error :messages="$errors->get('kop_footer')" class="mt-2" />
+                            @php($footerFieldPlaceholders = collect($source?->fields ?? [])->pluck('name')->filter()->map(fn ($name) => '['.$name.']')->implode(', '))
+                            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                Bisa memakai isian seperti [nomor], [tanggal_surat], [perihal], [kecamatan], [kabupaten]{{ $footerFieldPlaceholders !== '' ? ', '.$footerFieldPlaceholders : '' }}.
+                            </p>
                         </div>
                     </div>
 
